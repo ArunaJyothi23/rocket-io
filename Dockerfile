@@ -5,7 +5,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY client/package.json client/package-lock.json ./client/
 
-RUN npm --prefix client ci
+RUN cd client && npm ci
 
 COPY server ./server
 COPY web ./web
