@@ -4,13 +4,37 @@
   "buildCommand": "npm --prefix client run build",
   "outputDirectory": "client/dist",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "https://YOUR-BACKEND.onrender.com/api/$1" },
-    { "source": "/dining", "destination": "https://YOUR-BACKEND.onrender.com/dining" },
-    { "source": "/r/(.*)", "destination": "https://YOUR-BACKEND.onrender.com/r/$1" },
-    { "source": "/reservation/(.*)", "destination": "https://YOUR-BACKEND.onrender.com/reservation/$1" },
-    { "source": "/admin/restaurant/(.*)", "destination": "https://YOUR-BACKEND.onrender.com/admin/restaurant/$1" },
-    { "source": "/js/(.*)", "destination": "https://YOUR-BACKEND.onrender.com/js/$1" },
-    { "source": "/styles.css", "destination": "https://YOUR-BACKEND.onrender.com/styles.css" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "https://rocket-io.onrender.com/api/$1"
+    },
+    {
+      "source": "/dining",
+      "destination": "https://rocket-io.onrender.com/dining"
+    },
+    {
+      "source": "/r/(.*)",
+      "destination": "https://rocket-io.onrender.com/r/$1"
+    },
+    {
+      "source": "/reservation/(.*)",
+      "destination": "https://rocket-io.onrender.com/reservation/$1"
+    },
+    {
+      "source": "/admin/restaurant/(.*)",
+      "destination": "https://rocket-io.onrender.com/admin/restaurant/$1"
+    },
+    {
+      "source": "/js/(.*)",
+      "destination": "https://rocket-io.onrender.com/js/$1"
+    },
+    {
+      "source": "/styles.css",
+      "destination": "https://rocket-io.onrender.com/styles.css"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
