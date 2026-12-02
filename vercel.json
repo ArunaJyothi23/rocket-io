@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm --prefix client ci",
+  "buildCommand": "npm --prefix client run build",
+  "outputDirectory": "client/dist",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "https://YOUR-BACKEND.up.railway.app/api/$1" },
+    { "source": "/dining", "destination": "https://YOUR-BACKEND.up.railway.app/dining" },
+    { "source": "/r/(.*)", "destination": "https://YOUR-BACKEND.up.railway.app/r/$1" },
+    { "source": "/reservation/(.*)", "destination": "https://YOUR-BACKEND.up.railway.app/reservation/$1" },
+    { "source": "/admin/restaurant/(.*)", "destination": "https://YOUR-BACKEND.up.railway.app/admin/restaurant/$1" },
+    { "source": "/js/(.*)", "destination": "https://YOUR-BACKEND.up.railway.app/js/$1" },
+    { "source": "/styles.css", "destination": "https://YOUR-BACKEND.up.railway.app/styles.css" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

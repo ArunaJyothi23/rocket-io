@@ -1,0 +1,15 @@
+{
+  "name": "rocket-io",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "rocket.io - 3D seat booking for movies, events and shows (zero-dependency reference build)",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "build": "npm --prefix client ci && npm --prefix client run build",
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/seed.js",
+    "test": "node server/test.js && node server/test-dining.js"
+  }
+}

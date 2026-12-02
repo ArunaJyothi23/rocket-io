@@ -1,0 +1,647 @@
+<title>rocket.io</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Layout: dark cinematic storefront. Full-bleed 3D stage beside a 400px booking panel; stacks below 900px. */
+:root{
+  --bg:#0b0a0d; --bg2:#100e13; --panel:#15121a; --panel2:#1d1923; --line:#2b2531;
+  --ink:#f4efe7; --muted:#a79fa8; --ember:#ff6a3d; --gold:#ecb64a; --ok:#3be29a; --bad:#ff5470;
+  --display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --body:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);padding-left:0;padding-right:0}
+a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;gap:16px;padding-block:12px;background:rgba(11,10,13,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;background:none;border:0;padding:0}
+.logo i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--ember)}
+.logo b{color:var(--ember)}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav button{padding:8px 14px;border-radius:999px;border:0;background:none;color:var(--muted)}
+.nav button:hover,.nav button.on{color:var(--ink);background:var(--panel2)}
+.hero{position:relative;display:flex;align-items:flex-end;min-height:360px;padding-block:44px 36px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(70% 90% at 78% 30%,color-mix(in srgb,var(--c1) 80%,transparent),transparent 62%),linear-gradient(160deg,var(--c2),#07060a 80%)}
+.hero::after{content:"";position:absolute;right:9%;top:14%;width:min(30vw,300px);aspect-ratio:1;border-radius:50%;z-index:-1;background:#07060acc;border:3px solid var(--c1);box-shadow:0 0 80px 10px var(--c1)}
+.hero .in{max-width:1180px;margin:0 auto;width:100%}
+.tag{display:inline-block;padding:4px 12px;border:1px solid #ffffff55;border-radius:999px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+h1,h2,h3{text-wrap:balance}
+.hero h1{font:400 clamp(44px,8vw,96px)/.92 var(--display);margin:0 0 12px;max-width:11ch}
+.hero p{max-width:44ch;font-size:18px;color:#ffffffcc;margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;border:1px solid transparent;background:var(--ember);color:#1a0800;font-weight:700}
+.btn:hover:not(:disabled){filter:brightness(1.1)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.sm{padding:8px 13px;font-size:14px;border-radius:10px} .btn.block{width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 56px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}
+.tabs{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:999px;border:1px solid var(--line);flex-wrap:wrap}
+.tabs button{padding:8px 16px;border:0;border-radius:999px;background:none;color:var(--muted)}
+.tabs button[aria-pressed=true]{background:var(--ember);color:#1a0800;font-weight:700}
+.search{margin-left:auto;flex:1 1 200px;max-width:300px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.card{display:block;text-align:left;padding:0;border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);border-color:#ffffff30}
+.card .meta{padding:12px 14px 14px}
+.card h3{margin:0 0 3px;font-size:16px}
+.muted{color:var(--muted)} .small{font-size:13px}
+.poster{position:relative;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;overflow:hidden;background:radial-gradient(110% 80% at 72% 22%,color-mix(in srgb,var(--c1) 88%,transparent),transparent 58%),linear-gradient(165deg,var(--c2),#06050a 88%)}
+.poster::before{content:"";position:absolute;right:16%;top:16%;width:38%;aspect-ratio:1;border-radius:50%;background:#07060aaa;border:2px solid var(--c1);box-shadow:0 0 40px var(--c1)}
+.poster b{position:relative;font:400 26px/.95 var(--display);text-transform:uppercase}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#ffffff1c;border:1px solid #ffffff30}
+.poster .chip{position:absolute;left:12px;top:12px}
+.detail{display:grid;grid-template-columns:260px minmax(0,1fr);gap:36px}
+.detail .poster{border-radius:14px}
+.detail h1{font:400 clamp(38px,6vw,64px)/.95 var(--display);margin:8px 0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.dates,.row{display:flex;gap:8px;flex-wrap:wrap}
+.dates{margin:14px 0}
+.dchip,.tchip{padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);text-align:center;min-width:70px}
+.dchip small,.tchip small{display:block;color:var(--muted);font-size:11px;font-weight:400}
+.dchip[aria-pressed=true],.tchip[aria-pressed=true]{border-color:var(--gold);background:#ecb64a16}
+.tchip{font-weight:700}
+.shows{display:grid;gap:10px}
+.show{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.show .t{font:400 34px/1 var(--display)}
+.book{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:calc(100vh - 58px);min-height:660px}
+.stage{position:relative;background:#000;min-width:0}
+.stage canvas{width:100%;height:100%;display:block;cursor:grab}
+.tools{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:8px;pointer-events:none;flex-wrap:wrap}
+.tools>*{pointer-events:auto} .tools .sp{flex:1;pointer-events:none}
+.tbtn{padding:8px 13px;border-radius:10px;border:1px solid #ffffff2a;background:rgba(10,9,13,.74);backdrop-filter:blur(8px);font-size:14px}
+.tbtn:hover:not(:disabled){border-color:var(--gold)} .tbtn.sq{width:38px;padding:8px 0;font-size:18px;line-height:1}
+.hint{position:absolute;left:14px;bottom:14px;padding:7px 11px;border-radius:10px;background:rgba(10,9,13,.74);color:var(--muted);font-size:12px;pointer-events:none}
+.legend{position:absolute;right:14px;bottom:14px;padding:10px 12px;border-radius:10px;background:rgba(10,9,13,.8);font-size:12px;display:grid;gap:4px;max-width:230px}
+.legend div{display:flex;align-items:center;gap:8px}
+.sw{width:11px;height:11px;border-radius:3px;flex:0 0 auto;display:inline-block}
+.tip{position:absolute;z-index:5;pointer-events:none;padding:7px 11px;border-radius:10px;background:#0b0a0def;border:1px solid #ffffff30;font-size:13px;transform:translate(14px,14px);white-space:nowrap}
+.tip b{display:block}
+.side{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding-block:18px;padding-left:20px;padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px;min-width:0}
+.mini{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center}
+.mini .poster{padding:0;border-radius:8px} .mini .poster::before{display:none}
+.mini h2{margin:0 0 2px;font:400 28px/1 var(--display)}
+.step h4{margin:0 0 9px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stepper button{width:36px;height:36px;background:var(--panel2);border:0;font-size:18px}
+.stepper span{min-width:40px;text-align:center;font-weight:700}
+.seatlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;min-height:32px}
+.seatpill{display:inline-flex;align-items:center;gap:8px;padding:5px 8px 5px 12px;border-radius:999px;background:#3be29a1c;border:1px solid #3be29a66;font-size:13px}
+.seatpill button{border:0;background:none;color:var(--muted);font-size:16px;line-height:1;padding:0 4px}
+.totals{border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:5px;font-size:14px}
+.totals div{display:flex;justify-content:space-between} .totals .grand{font-size:20px;font-weight:800;padding-top:5px}
+.field{display:grid;gap:5px;margin-bottom:11px;font-size:13px;color:var(--muted)}
+.field input{padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;font-size:15px}
+.timer{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:10px;background:#ecb64a16;border:1px solid #ecb64a55;margin-bottom:12px}
+.timer b{font-variant-numeric:tabular-nums;font-size:18px;color:var(--gold)}
+.err{color:var(--bad);font-size:14px;min-height:18px}
+.note{padding:11px 13px;border-radius:10px;background:#ecb64a12;border:1px solid #ecb64a44;font-size:13px;color:var(--muted)}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
+.sheet{width:min(680px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.sheet.wide{width:min(980px,100%)}
+.sheet header{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
+.sheet h2{margin:2px 0 4px;font:400 36px/1 var(--display)}
+.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;font-size:16px;flex:0 0 auto}
+.map svg{width:100%;height:auto;max-height:66vh;display:block;margin:0 auto}
+.map circle{cursor:pointer} .map text{fill:var(--muted);font-family:var(--body);pointer-events:none}
+.ticket{max-width:760px;margin:0 auto;display:grid;grid-template-columns:200px minmax(0,1fr);border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.ticket .poster{aspect-ratio:auto;height:100%;min-height:280px}
+.ticket .body{padding:24px}
+.ticket h1{font:400 44px/1 var(--display);margin:8px 0 14px}
+.ticket dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0 0 16px}
+.ticket dt{color:var(--muted);font-size:13px} .ticket dd{margin:0;font-weight:600}
+.ref{display:inline-block;padding:9px 15px;border:2px dashed var(--gold);border-radius:12px;font-size:24px;letter-spacing:.12em;font-weight:800;color:var(--gold)}
+.status{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#3be29a1f;color:var(--ok)}
+.status.cancelled{background:#ff54701f;color:var(--bad)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.orders{display:grid;gap:10px}
+.order{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-align:left;width:100%}
+.toasts{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;display:grid;gap:8px;width:max-content;max-width:calc(100% - 32px)}
+.toast{padding:11px 16px;border-radius:12px;background:#1f1a26;border:1px solid #ffffff30;box-shadow:0 10px 30px #000a}
+.toast.bad{border-color:var(--bad)} .toast.ok{border-color:var(--ok)}
+.loading{display:grid;place-items:center;min-height:40vh;color:var(--muted)}
+@media(max-width:900px){
+  .book{grid-template-columns:minmax(0,1fr);height:auto}
+  .stage{height:62vh;min-height:380px}
+  .side{border-left:0;border-top:1px solid var(--line);overflow:visible;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .detail{grid-template-columns:minmax(0,1fr)} .detail .poster{max-width:220px}
+  .ticket{grid-template-columns:minmax(0,1fr)} .ticket .poster{min-height:140px}
+  .legend,.hint{display:none}
+  .show{grid-template-columns:70px minmax(0,1fr)} .show .btn{grid-column:1/-1}
+}
+@media(max-width:600px){.tbtn{padding:7px 10px;font-size:13px}.tbtn.sq{width:34px}.nav button{padding:8px 10px;font-size:14px}.hero{min-height:320px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="top gut" id="top"></header>
+<main id="app" aria-live="polite"><div class="loading">Loading…</div></main>
+<div id="toasts" class="toasts" role="status"></div>
+
+<script>
+'use strict';
+/* ================= helpers ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = (p) => '£' + (p / 100).toFixed(2);
+const pad = (n) => String(n).padStart(2, '0');
+const TYPE = { movie: 'Movie', event: 'Live event', show: 'Show' };
+function toast(m, k = '') { const e = document.createElement('div'); e.className = 'toast ' + k; e.textContent = m; $('#toasts').append(e); setTimeout(() => e.remove(), 3800); }
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const SID = store.get('rkt.sid') || (() => { const s = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); store.set('rkt.sid', s); return s; })();
+const HOLD_MS = 5 * 60 * 1000, MAX_SEATS = 8, FEE = 0.05;
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+
+/* ================= seating layouts ================= */
+const r2 = (n) => Math.round(n * 100) / 100, rad = (d) => d * Math.PI / 180, LET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const rowsOf = (n) => Array.from({ length: n }, (_, i) => LET[i]);
+function lineBlock(b, o) {
+  const { section, labels, counts, z0, rowGap, y0, rise, gap = 0.64, aisle = 0.9, toe = 0.3, cls } = o;
+  labels.forEach((label, i) => {
+    const n = counts[i], z = z0 + i * rowGap, y = y0 + i * rise, W = (n - 1) * gap + aisle, half = Math.ceil(n / 2);
+    for (let k = 0; k < n; k++) { const x = -W / 2 + k * gap + (k >= half ? aisle : 0); b.seats.push({ section, row: label, number: n - k, x: r2(x), y: r2(y), z: r2(z), yaw: r2(Math.atan2(x, z) * toe), cls: cls(i) }); }
+    b.rows.push({ kind: 'line', x0: r2(-W / 2 - .5), x1: r2(W / 2 + .5), z: r2(z), depth: rowGap, y: r2(y) });
+  });
+}
+function arcBlock(b, o) {
+  const { section, labels, r0, rGap, a0, a1, y0, rise, gap = 0.58, aisle = 0, cx = 0, cz = 0, cls } = o;
+  labels.forEach((label, i) => {
+    const r = r0 + i * rGap, y = y0 + i * rise, step = gap / r, span = rad(a1 - a0) - (aisle ? aisle / r : 0);
+    const n = Math.max(1, Math.floor(span / step) + 1), total = (n - 1) * step + (aisle ? aisle / r : 0), mid = rad((a0 + a1) / 2), half = Math.ceil(n / 2), th = [];
+    for (let k = 0; k < n; k++) th.push(mid - total / 2 + k * step + (aisle && k >= half ? aisle / r : 0));
+    th.forEach((t, k) => b.seats.push({ section, row: label, number: n - k, x: r2(cx + r * Math.sin(t)), y: r2(y), z: r2(cz + r * Math.cos(t)), yaw: r2(t), cls: cls(i) }));
+    b.rows.push({ kind: 'arc', cx, cz, r: r2(r), a0: r2(th[0] - step / 2), a1: r2(th[n - 1] + step / 2), depth: rGap, y: r2(y) });
+  });
+}
+function cinemaLayout() {
+  const b = { seats: [], rows: [] }, zBack = 5.5 + 9 * 1.2;
+  lineBlock(b, { section: 'Auditorium', labels: rowsOf(10), counts: [10, 11, 12, 12, 13, 13, 14, 14, 15, 15], z0: 5.5, rowGap: 1.2, y0: .15, rise: .36, aisle: 1.0, cls: (i) => i < 3 ? 'Front' : i < 8 ? 'Prime' : 'Recliner' });
+  return { seats: b.seats, layout: { kind: 'cinema', classes: { Front: { mult: .85, color: '#c93a52' }, Prime: { mult: 1.15, color: '#ff3d63' }, Recliner: { mult: 1.5, color: '#a46bff' } },
+    focal: { type: 'screen', x: 0, y: 4.7, z: -.55, w: 15, h: 6.3 }, room: { w: 24, zFront: -1.4, zBack: zBack + 3, h: 11 }, rows: b.rows,
+    camera: { overview: { eye: [-4.5, 9.4, zBack + 2.6], look: [0, 2.4, 5] }, tour: [{ eye: [9, 5.5, 10], look: [0, 3.5, 0] }, { eye: [0, 3.2, 3.2], look: [0, 4.6, -1] }, { eye: [-8.5, 2.6, 4.5], look: [3, 3.2, 12] }, { eye: [-4.5, 9.4, zBack + 2.6], look: [0, 2.4, 5] }] } } };
+}
+function theatreLayout() {
+  const b = { seats: [], rows: [] };
+  arcBlock(b, { section: 'Stalls', labels: rowsOf(12), r0: 6.8, rGap: 1, a0: -42, a1: 42, y0: 0, rise: .14, aisle: 1, gap: .56, cls: (i) => i < 6 ? 'Premium Stalls' : 'Stalls' });
+  arcBlock(b, { section: 'Circle', labels: rowsOf(5), r0: 19.5, rGap: 1.05, a0: -38, a1: 38, y0: 3.6, rise: .55, aisle: 1, gap: .56, cls: () => 'Circle' });
+  arcBlock(b, { section: 'Balcony', labels: rowsOf(4), r0: 26.5, rGap: 1.05, a0: -34, a1: 34, y0: 7.2, rise: .65, aisle: 1, gap: .56, cls: () => 'Balcony' });
+  return { seats: b.seats, layout: { kind: 'theatre', classes: { 'Premium Stalls': { mult: 1.5, color: '#ef3b4a' }, Stalls: { mult: 1.15, color: '#ff7b54' }, Circle: { mult: 1, color: '#8a63ff' }, Balcony: { mult: .65, color: '#2ec4b6' } },
+    focal: { type: 'stage', x: 0, y: 5, z: -9, w: 18, h: 9, depth: 9, height: 1.1 }, rows: b.rows,
+    camera: { overview: { eye: [0, 22, 40], look: [0, 2, 3] }, tour: [{ eye: [-14, 6, 14], look: [0, 3, -4] }, { eye: [0, 3.2, 5], look: [0, 3.2, -9] }, { eye: [15, 9, 22], look: [0, 3, 0] }, { eye: [0, 22, 40], look: [0, 2, 3] }] } } };
+}
+function arenaLayout() {
+  const b = { seats: [], rows: [] };
+  lineBlock(b, { section: 'Floor', labels: rowsOf(12), counts: Array(12).fill(26), z0: 7, rowGap: .95, y0: 0, rise: 0, aisle: 1.4, gap: .62, toe: .2, cls: () => 'VIP Floor' });
+  arcBlock(b, { section: 'Lower Centre', labels: rowsOf(7), r0: 22, rGap: 1, a0: -24, a1: 24, y0: 1, rise: .5, aisle: 1, gap: .6, cls: () => 'Lower Centre' });
+  arcBlock(b, { section: 'Lower Left', labels: rowsOf(7), r0: 22, rGap: 1, a0: -78, a1: -26, y0: 1, rise: .5, gap: .6, cls: () => 'Lower Side' });
+  arcBlock(b, { section: 'Lower Right', labels: rowsOf(7), r0: 22, rGap: 1, a0: 26, a1: 78, y0: 1, rise: .5, gap: .6, cls: () => 'Lower Side' });
+  arcBlock(b, { section: 'Upper Ring', labels: rowsOf(6), r0: 33, rGap: 1.05, a0: -80, a1: 80, y0: 6, rise: .75, aisle: 1.2, gap: .62, cls: () => 'Upper' });
+  return { seats: b.seats, layout: { kind: 'arena', classes: { 'VIP Floor': { mult: 1.8, color: '#ff2e93' }, 'Lower Centre': { mult: 1.4, color: '#ff7a18' }, 'Lower Side': { mult: 1.1, color: '#ffc300' }, Upper: { mult: .8, color: '#3ec1d3' } },
+    focal: { type: 'stage', x: 0, y: 8, z: -10.5, w: 30, h: 12, depth: 10, height: 1.6, width: 26 }, rows: b.rows,
+    camera: { overview: { eye: [0, 17, 48], look: [0, 2.5, 2] }, tour: [{ eye: [24, 13, 28], look: [0, 3, -4] }, { eye: [0, 3, 12], look: [0, 4, -10] }, { eye: [-26, 12, 12], look: [0, 3, 0] }, { eye: [0, 17, 48], look: [0, 2.5, 2] }] } } };
+}
+const VENUES = { 1: { name: 'Lumiere Grand Cinema, Hall 1', kind: 'cinema', gen: cinemaLayout }, 2: { name: 'Lumiere Grand Cinema, Hall 2', kind: 'cinema', gen: cinemaLayout }, 3: { name: 'Rocket Theatre', kind: 'theatre', gen: theatreLayout }, 4: { name: 'Rocket Arena', kind: 'arena', gen: arenaLayout } };
+const venueCache = {};
+function venueData(v) { if (!venueCache[v]) { const g = VENUES[v].gen(); g.seats.forEach((s, i) => s.id = i + 1); venueCache[v] = g; } return venueCache[v]; }
+
+/* ================= catalogue + showtimes ================= */
+const TITLES = [
+  ['movie', 'The Last Light', 'When the sun dims, humanity looks up.', 'As the sun begins to fade, a disgraced astronomer and a deep-sea pilot race to reach the one place on Earth where the light still holds.', 'Sci-Fi · Drama', 128, 'PG-13', 'Dir. Mara Ellison · Starring Idris Vale, Noor Haddad', '#ff7a1a', '#7b1e3a', 1],
+  ['movie', 'Midnight Protocol', 'Trust no signal.', 'A cyber-forensics analyst finds a message sent from her own terminal three days before she wrote it.', 'Thriller', 112, '15', 'Dir. Jonas Reyes · Starring Kit Calloway, Amara Osei', '#2de2e6', '#0b1d4a'],
+  ['movie', 'Echoes of Tomorrow', "Some memories haven't happened yet.", 'A grieving composer hears music from her future, and every note leads to a choice she cannot unmake.', 'Sci-Fi', 135, '12A', 'Dir. Lena Voss · Starring Theo Marchetti, Yuki Aoyama', '#9d6bff', '#1a0b3a'],
+  ['movie', 'The Gilded Hour', 'Every second has a price.', 'Paris, 1923. A clockmaker’s apprentice stumbles into a society that trades in stolen time.', 'Period Drama', 141, 'PG', 'Dir. Étienne Laurent · Starring Clara Voight, Marcus Bell', '#f5c542', '#4a2a0a'],
+  ['movie', 'Neon Harbor', 'The city never sleeps. Neither do its debts.', 'A night-shift ferry captain is pulled into a heist that will reshape the waterfront.', 'Crime', 118, '18', 'Dir. Ravi Menon · Starring Dax Holloway, Sofia Brandt', '#ff2e93', '#0a2a3a'],
+  ['movie', 'Wild Meridian', 'Follow the line at the edge of the map.', 'Two siblings follow their late grandfather’s survey notes across five continents.', 'Adventure', 124, 'PG', 'Dir. Tessa Kwan · Starring Leo Abara, Mina Petrova', '#3ddc97', '#0a3a2a'],
+  ['movie', 'Paper Moons', 'A little light goes a long way.', 'A hand-folded paper crane and a lonely lighthouse keeper take on the longest night of the year.', 'Animation', 97, 'U', 'Dir. Hana Ito · Voices of Olu Bankole, Ines Duarte', '#ffd23f', '#2a3a8a'],
+  ['movie', 'Orbit Zero', 'No gravity. No backup.', 'A repair crew has 90 minutes to save a failing station before it falls out of orbit.', 'Action', 109, '12A', 'Dir. Cole Harrington · Starring Ana Torres, Wes Okafor', '#ff5a36', '#101830'],
+  ['event', 'Aurora Nights Festival', 'Three headliners. One sky of light.', 'A one-night electronic music festival with three headline acts, immersive visuals and a laser-lit finale.', 'Live Music', 180, 'All ages', 'Halcyon Drive, Mirae, Vantablack Choir', '#5af2c8', '#2a1a6a', 1],
+  ['event', 'Neon Pulse World Tour', 'The synth-pop spectacle of the year.', 'Platinum-selling synth-pop star Nova Reyes brings her world tour to Rocket Arena.', 'Concert', 150, 'All ages', 'Nova Reyes with special guest Kairo', '#ff2e93', '#2a0a4a'],
+  ['event', 'Stand-Up Spectacular', 'Five comedians. Zero filter.', 'An arena-sized night of stand-up from five of the funniest voices on the circuit.', 'Comedy', 135, '16+', 'Hosted by Danny Okoro', '#ffb703', '#3a1a0a'],
+  ['event', 'Symphony Under the Stars', 'Live orchestra. Full light show.', 'The Rocket Philharmonic performs cinematic favourites beneath a canopy of synchronised light.', 'Classical', 120, 'All ages', 'Conductor Elena Marchetti', '#7fb0ff', '#101a3a'],
+  ['show', "The Clockmaker's Daughter", 'A new musical about time, love and brass gears.', 'A new musical about a girl who can stop time for everyone but herself.', 'Musical', 150, 'PG', 'Book & lyrics by Iris Calder · Music by Tomas Wren', '#d4a017', '#3a0a14', 1],
+  ['show', 'Midsummer, Reimagined', "Shakespeare's dream, electrified.", 'A neon-soaked revival of the classic comedy of fairies, lovers and mistaken magic.', 'Play', 135, '12+', 'Directed by Priya Anand', '#b46bff', '#0a2a2a'],
+  ['show', 'Cabaret Nova', 'Late-night glamour, reinvented.', 'Burlesque, jazz and razor-sharp wit in an intimate, high-voltage revue.', 'Cabaret', 120, '16+', 'Starring Vesper Lane & the Nova Players', '#ff3b5c', '#1a0a2a'],
+  ['show', 'Swan Lake Redux', 'Tchaikovsky meets contemporary dance.', 'A bold reinvention of the great ballet with a live score and a company of 40 dancers.', 'Ballet', 140, 'U', 'Rocket National Ballet', '#e8eefc', '#1a2a5a'],
+].map((t, i) => ({ idx: i, type: t[0], title: t[1], tagline: t[2], desc: t[3], genre: t[4], dur: t[5], rating: t[6], credits: t[7], c1: t[8], c2: t[9], featured: !!t[10] }));
+const MT = ['13:00', '16:15', '19:00', '22:00'];
+const localNow = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+function buildShowtimes() {
+  const out = [], now = localNow();
+  for (let off = 0; off < 10; off++) {
+    const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + off);
+    const ymd = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, ep = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+    const add = (t, venue, time, base) => { const at = `${ymd} ${time}`; if (at > now) out.push({ key: `${ymd.replaceAll('-', '')}-${venue}-${time.replace(':', '')}`, title: TITLES[t], venue, at, base }); };
+    for (let m = 0; m < 8; m++) { const slot = (m + ep) % 8, hall = 1 + Math.floor(slot / 4); add(m, hall, MT[slot % 4], hall === 1 ? 1250 : 1050); }
+    add(12 + ep % 4, 3, '14:30', 3000); add(12 + (ep + 2) % 4, 3, '19:30', 3200); add(8 + ep % 4, 4, '19:30', 3500);
+  }
+  return out.sort((a, b) => a.at.localeCompare(b.at));
+}
+const SHOWS = buildShowtimes();
+const presoldCache = {};
+function presold(show) { // deterministic pre-sold seats so each venue looks lived-in
+  if (presoldCache[show.key]) return presoldCache[show.key];
+  const seats = venueData(show.venue).seats, r = rng(hash(show.key)), set = new Set(), target = Math.floor(seats.length * (0.08 + r() * 0.5));
+  let guard = 0;
+  while (set.size < target && guard++ < target * 4) {
+    const s0 = Math.floor(r() * seats.length), g = 1 + Math.floor(r() * 4);
+    for (let k = 0; k < g; k++) { const s = seats[s0 + k]; if (!s || s.row !== seats[s0].row || s.section !== seats[s0].section) break; set.add(s.id); }
+  }
+  return presoldCache[show.key] = set;
+}
+const fmtTime = (at) => at.slice(11, 16);
+const utc = (d) => new Date(d.slice(0, 10) + 'T12:00:00Z');
+function fmtDay(at) { const diff = Math.round((utc(at) - utc(localNow())) / 864e5); return diff === 0 ? 'Today' : diff === 1 ? 'Tomorrow' : utc(at).toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'short' }); }
+const fmtShort = (d) => utc(d).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short' });
+const fmtLong = (d) => utc(d).toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
+const seatPrice = (show, layout, cls) => Math.round(show.base * layout.classes[cls].mult);
+const seatLabel = (s) => `${s.section === 'Auditorium' ? '' : s.section + ' · '}${s.row}${s.number}`;
+
+/* ================= WebGL engine ================= */
+const BOX_VS = `#version 300 es
+in vec3 aPos; in vec3 aNorm; in vec3 iPos; in vec3 iScale; in float iYaw; in vec4 iColor;
+uniform mat4 uVP; out vec3 vN; out vec3 vW; out vec4 vC;
+void main(){ float c=cos(iYaw), s=sin(iYaw); vec3 p=aPos*iScale; vec3 r=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);
+ vN=vec3(c*aNorm.x+s*aNorm.z,aNorm.y,-s*aNorm.x+c*aNorm.z); vW=r+iPos; vC=iColor; gl_Position=uVP*vec4(vW,1.0); }`;
+const BOX_FS = `#version 300 es
+precision highp float; in vec3 vN; in vec3 vW; in vec4 vC;
+uniform vec3 uCam,uLightDir,uGlowPos,uGlowCol,uFog,uAmb; uniform float uFogD; out vec4 o;
+void main(){ vec3 n=normalize(vN),col=vC.rgb,lit;
+ if(vC.a>0.5){lit=col*1.35;} else { float d=max(dot(n,normalize(uLightDir)),0.0); float hemi=0.55+0.45*n.y;
+  vec3 toG=uGlowPos-vW; float dist=length(toG); float g=max(dot(n,toG/dist),0.0)/(1.0+0.012*dist*dist);
+  lit=col*(uAmb*hemi+0.42*d+uGlowCol*g*1.5); }
+ float dd=distance(uCam,vW)*uFogD; float f=1.0-exp(-dd*dd); o=vec4(mix(lit,uFog,f),1.0); }`;
+const QUAD_VS = `#version 300 es
+in vec2 aPos; uniform mat4 uVP; uniform vec3 uC,uR,uU; out vec2 vUv; out vec3 vW;
+void main(){ vUv=aPos*0.5+0.5; vW=uC+aPos.x*uR+aPos.y*uU; gl_Position=uVP*vec4(vW,1.0); }`;
+const QUAD_FS = `#version 300 es
+precision highp float; in vec2 vUv; in vec3 vW; uniform sampler2D uTex; uniform vec3 uCam,uFog; uniform float uFogD,uBright; out vec4 o;
+void main(){ vec4 t=texture(uTex,vec2(vUv.x,1.0-vUv.y)); float dd=distance(uCam,vW)*uFogD; float f=1.0-exp(-dd*dd); o=vec4(mix(t.rgb*uBright,uFog,f*0.8),t.a); }`;
+const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], norm3 = (a) => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const perspective = (f, a, n, fr) => { const t = 1 / Math.tan(f / 2); return [t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (fr + n) / (n - fr), -1, 0, 0, 2 * fr * n / (n - fr), 0]; };
+function lookAt(e, c) { const z = norm3(sub3(e, c)); let x = cross3([0, 1, 0], z); if (Math.hypot(...x) < 1e-6) x = [1, 0, 0]; x = norm3(x); const y = cross3(z, x); return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot3(x, e), -dot3(y, e), -dot3(z, e), 1]; }
+function mul4(a, b) { const o = new Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) o[j * 4 + i] = a[i] * b[j * 4] + a[4 + i] * b[j * 4 + 1] + a[8 + i] * b[j * 4 + 2] + a[12 + i] * b[j * 4 + 3]; return o; }
+const hex = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
+const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, STRIDE = 11;
+class Engine {
+  constructor(canvas) {
+    this.canvas = canvas; const gl = this.gl = canvas.getContext('webgl2', { antialias: true, alpha: false }); if (!gl) throw new Error('WebGL2 is not available');
+    this.boxProg = this.prog(BOX_VS, BOX_FS); this.quadProg = this.prog(QUAD_VS, QUAD_FS); this.boxMesh(); this.quadMesh();
+    Object.assign(this, { batches: [], quads: [], tween: null, dirty: true, fov: .95, defFov: .95, fog: [.03, .03, .045], fogD: .012, amb: [.55, .55, .62], lightDir: [.3, 1, .6], glowPos: [0, 4, 0], glowCol: [1, .5, .3], eye: [0, 5, 20], look: [0, 2, 0], mode: 'orbit', limits: { minR: 3, maxR: 90 } });
+    gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    this.input(); this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(canvas.parentElement); this.resize();
+    const loop = () => { this.raf = requestAnimationFrame(loop); this.frame(); }; loop();
+  }
+  prog(vs, fs) { const gl = this.gl, mk = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); return sh; }; const p = gl.createProgram(); gl.attachShader(p, mk(gl.VERTEX_SHADER, vs)); gl.attachShader(p, mk(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; }
+  boxMesh() {
+    const v = [], idx = [], faces = [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[-1, 0, 0], [0, 0, -1], [0, 1, 0]], [[0, 1, 0], [0, 0, 1], [1, 0, 0]], [[0, -1, 0], [1, 0, 0], [0, 0, 1]], [[0, 0, 1], [1, 0, 0], [0, 1, 0]], [[0, 0, -1], [0, 1, 0], [1, 0, 0]]];
+    faces.forEach(([n, u, w], f) => { for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) v.push(...[0, 1, 2].map((k) => .5 * n[k] + .5 * a * u[k] + .5 * b * w[k]), ...n); const o = f * 4; idx.push(o, o + 1, o + 2, o, o + 2, o + 3); });
+    for (let f = 0; f < 6; f++) { const o = f * 4, P = (i) => v.slice((o + i) * 6, (o + i) * 6 + 3), n = v.slice(o * 6 + 3, o * 6 + 6); if (dot3(cross3(sub3(P(1), P(0)), sub3(P(2), P(0))), n) < 0) idx.splice(f * 6, 6, o, o + 2, o + 1, o, o + 3, o + 2); }
+    this.meshV = new Float32Array(v); this.meshI = new Uint16Array(idx); this.boxCount = idx.length;
+  }
+  quadMesh() { const gl = this.gl; this.quadVAO = gl.createVertexArray(); gl.bindVertexArray(this.quadVAO); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]), gl.STATIC_DRAW); const l = gl.getAttribLocation(this.quadProg, 'aPos'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); }
+  addBatch(list, dynamic) {
+    const gl = this.gl, n = list.length, data = new Float32Array(n * STRIDE); list.forEach((it, i) => data.set([...it.p, ...it.s, it.yaw || 0, ...it.c, it.e || 0], i * STRIDE));
+    const vao = gl.createVertexArray(); gl.bindVertexArray(vao); const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, this.meshV, gl.STATIC_DRAW);
+    const loc = (x) => gl.getAttribLocation(this.boxProg, x); gl.enableVertexAttribArray(loc('aPos')); gl.vertexAttribPointer(loc('aPos'), 3, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(loc('aNorm')); gl.vertexAttribPointer(loc('aNorm'), 3, gl.FLOAT, false, 24, 12);
+    const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, this.meshI, gl.STATIC_DRAW);
+    const inst = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, inst); gl.bufferData(gl.ARRAY_BUFFER, data, dynamic ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
+    for (const [nm, sz, off] of [['iPos', 3, 0], ['iScale', 3, 12], ['iYaw', 1, 24], ['iColor', 4, 28]]) { gl.enableVertexAttribArray(loc(nm)); gl.vertexAttribPointer(loc(nm), sz, gl.FLOAT, false, STRIDE * 4, off); gl.vertexAttribDivisor(loc(nm), 1); }
+    const b = { vao, inst, data, n, dirty: false }; this.batches.push(b); this.dirty = true; return b;
+  }
+  setColor(b, i, c, e = 0) { const o = i * STRIDE + 7; b.data[o] = c[0]; b.data[o + 1] = c[1]; b.data[o + 2] = c[2]; b.data[o + 3] = e; b.dirty = true; this.dirty = true; }
+  addQuad(canvas, center, right, up) { const gl = this.gl, q = { tex: gl.createTexture(), center, right, up, bright: 1 }; gl.bindTexture(gl.TEXTURE_2D, q.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); this.quads.push(q); this.dirty = true; return q; }
+  resize() { const h = this.canvas.parentElement, dpr = Math.min(devicePixelRatio || 1, 2), w = Math.max(2, Math.floor(h.clientWidth * dpr)), ht = Math.max(2, Math.floor(h.clientHeight * dpr)); if (this.canvas.width !== w || this.canvas.height !== ht) { this.canvas.width = w; this.canvas.height = ht; } this.dirty = true; }
+  mats() { this.vp = mul4(perspective(this.fov, this.canvas.width / this.canvas.height, .08, 400), lookAt(this.eye, this.look)); }
+  frame() {
+    if (this.tween) { const a = this.tween, t = Math.min(1, (performance.now() - a.t0) / a.ms), k = ease(t); for (let i = 0; i < 3; i++) { this.eye[i] = a.e0[i] + (a.e1[i] - a.e0[i]) * k; this.look[i] = a.l0[i] + (a.l1[i] - a.l0[i]) * k; } this.fov = a.f0 + (a.f1 - a.f0) * k; this.dirty = true; if (t >= 1) { const d = a.done; this.tween = null; d && d(); } }
+    if (!this.dirty) return; this.dirty = false; const gl = this.gl;
+    for (const b of this.batches) if (b.dirty) { gl.bindBuffer(gl.ARRAY_BUFFER, b.inst); gl.bufferSubData(gl.ARRAY_BUFFER, 0, b.data); b.dirty = false; }
+    this.mats(); gl.viewport(0, 0, this.canvas.width, this.canvas.height); gl.clearColor(...this.fog, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const U = (p, n) => gl.getUniformLocation(p, n), bp = this.boxProg; gl.useProgram(bp);
+    gl.uniformMatrix4fv(U(bp, 'uVP'), false, this.vp); gl.uniform3fv(U(bp, 'uCam'), this.eye); gl.uniform3fv(U(bp, 'uLightDir'), this.lightDir); gl.uniform3fv(U(bp, 'uGlowPos'), this.glowPos); gl.uniform3fv(U(bp, 'uGlowCol'), this.glowCol); gl.uniform3fv(U(bp, 'uFog'), this.fog); gl.uniform3fv(U(bp, 'uAmb'), this.amb); gl.uniform1f(U(bp, 'uFogD'), this.fogD);
+    for (const b of this.batches) { gl.bindVertexArray(b.vao); gl.drawElementsInstanced(gl.TRIANGLES, this.boxCount, gl.UNSIGNED_SHORT, 0, b.n); }
+    const qp = this.quadProg; gl.useProgram(qp); gl.uniformMatrix4fv(U(qp, 'uVP'), false, this.vp); gl.uniform3fv(U(qp, 'uCam'), this.eye); gl.uniform3fv(U(qp, 'uFog'), this.fog); gl.uniform1f(U(qp, 'uFogD'), this.fogD); gl.bindVertexArray(this.quadVAO); gl.disable(gl.CULL_FACE);
+    for (const q of this.quads) { gl.uniform3fv(U(qp, 'uC'), q.center); gl.uniform3fv(U(qp, 'uR'), q.right); gl.uniform3fv(U(qp, 'uU'), q.up); gl.uniform1f(U(qp, 'uBright'), q.bright); gl.bindTexture(gl.TEXTURE_2D, q.tex); gl.drawArrays(gl.TRIANGLES, 0, 6); }
+    gl.enable(gl.CULL_FACE);
+  }
+  flyTo({ eye, look }, ms = 1300, { fp = false, fov } = {}) { return new Promise((res) => { this.cancel(); this.mode = fp ? 'fp' : 'orbit'; this.tween = { t0: performance.now(), ms: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : ms, e0: [...this.eye], l0: [...this.look], e1: eye, l1: look, f0: this.fov, f1: fov ?? this.defFov, done: res }; this.dirty = true; }); }
+  cancel() { if (this.tween) { const d = this.tween.done; this.tween = null; d && d(); } }
+  setCamera({ eye, look }) { this.cancel(); this.eye = [...eye]; this.look = [...look]; this.mode = 'orbit'; this.fov = this.defFov; this.dirty = true; }
+  zoom(f) { if (this.mode === 'fp') { this.fov = Math.min(1.4, Math.max(.35, this.fov * f)); this.dirty = true; return; } const off = sub3(this.eye, this.look), r = Math.min(this.limits.maxR, Math.max(this.limits.minR, Math.hypot(...off) * f)), n = norm3(off); this.eye = [this.look[0] + n[0] * r, this.look[1] + n[1] * r, this.look[2] + n[2] * r]; this.dirty = true; }
+  drag(dx, dy) {
+    this.cancel();
+    if (this.mode === 'fp') { const d = norm3(sub3(this.look, this.eye)); let h = Math.atan2(d[0], -d[2]), p = Math.asin(d[1]); h -= dx * .0045 * this.fov; p = Math.max(-.7, Math.min(.8, p + dy * .0045 * this.fov)); const cp = Math.cos(p); this.look = [this.eye[0] + Math.sin(h) * cp, this.eye[1] + Math.sin(p), this.eye[2] - Math.cos(h) * cp]; }
+    else { const off = sub3(this.eye, this.look), r = Math.hypot(...off); let th = Math.atan2(off[0], off[2]), ph = Math.asin(off[1] / r); th -= dx * .005; ph = Math.max(-.1, Math.min(1.45, ph + dy * .005)); this.eye = [this.look[0] + r * Math.cos(ph) * Math.sin(th), this.look[1] + r * Math.sin(ph), this.look[2] + r * Math.cos(ph) * Math.cos(th)]; }
+    this.dirty = true;
+  }
+  input() {
+    const c = this.canvas; let down = null, pts = new Map(), pinch = 0; c.style.touchAction = 'none';
+    const pd = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); };
+    c.addEventListener('pointerdown', (e) => { c.setPointerCapture(e.pointerId); pts.set(e.pointerId, e); down = { moved: 0 }; if (pts.size === 2) pinch = pd(); });
+    c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(), pos = { x: e.clientX - r.left, y: e.clientY - r.top };
+      if (pts.has(e.pointerId)) { const prev = pts.get(e.pointerId); pts.set(e.pointerId, e); if (pts.size === 2) { const d = pd(); if (pinch) this.zoom(pinch / d); pinch = d; } else if (down) { down.moved += Math.abs(e.clientX - prev.clientX) + Math.abs(e.clientY - prev.clientY); this.drag(e.clientX - prev.clientX, e.clientY - prev.clientY); } } else this.onPointer && this.onPointer(pos); });
+    c.addEventListener('pointerup', (e) => { const r = c.getBoundingClientRect(); if (down && down.moved < 6 && pts.size <= 1) this.onClick && this.onClick({ x: e.clientX - r.left, y: e.clientY - r.top }); pts.delete(e.pointerId); if (pts.size < 2) pinch = 0; if (!pts.size) down = null; });
+    c.addEventListener('pointercancel', (e) => { pts.delete(e.pointerId); down = null; }); c.addEventListener('pointerleave', () => this.onPointer && this.onPointer(null));
+    c.addEventListener('wheel', (e) => { e.preventDefault(); this.zoom(Math.exp(e.deltaY * .0012)); }, { passive: false });
+  }
+  project(x, y, z) { this.mats(); const m = this.vp, cx = m[0] * x + m[4] * y + m[8] * z + m[12], cy = m[1] * x + m[5] * y + m[9] * z + m[13], cw = m[3] * x + m[7] * y + m[11] * z + m[15]; if (cw <= .05) return null; const r = this.canvas.getBoundingClientRect(); return { x: (cx / cw * .5 + .5) * r.width, y: (1 - (cy / cw * .5 + .5)) * r.height, d: cw }; }
+  destroy() { cancelAnimationFrame(this.raf); this.ro.disconnect(); const x = this.gl.getExtension('WEBGL_lose_context'); x && x.loseContext(); }
+}
+
+/* ================= auditorium scene ================= */
+const STATE_COL = { booked: hex('#2b2e38'), held: hex('#9a6a1c'), selected: hex('#37ffa0') };
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+function drawBanner(cv, { title, tagline, c1, c2, time, kind }) {
+  const ctx = cv.getContext('2d'), w = cv.width, h = cv.height, g = ctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, c2); g.addColorStop(1, '#05050a'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  const r = ctx.createRadialGradient(w * .74, h * .45, 0, w * .74, h * .45, h * .75); r.addColorStop(0, c1); r.addColorStop(.35, c1 + '88'); r.addColorStop(1, 'transparent'); ctx.fillStyle = r; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#05050acc'; ctx.beginPath(); ctx.arc(w * .74, h * .45, h * .2, 0, 7); ctx.fill(); ctx.strokeStyle = c1; ctx.lineWidth = 4; ctx.stroke();
+  ctx.fillStyle = '#ffffffcc'; ctx.font = `600 ${h * .045}px sans-serif`; ctx.fillText(kind === 'screen' ? 'LUMIERE  /  CINEMA' : 'ROCKET.IO  /  LIVE', w * .06, h * .2);
+  ctx.fillStyle = '#fff'; let size = h * .17; ctx.font = `800 ${size}px Georgia, serif`; const words = title.toUpperCase().split(' '), lines = []; let cur = '';
+  for (const wd of words) { if (ctx.measureText((cur + ' ' + wd).trim()).width > w * .55 && cur) { lines.push(cur); cur = wd; } else cur = (cur + ' ' + wd).trim(); } lines.push(cur);
+  if (lines.length > 3) { size *= .75; ctx.font = `800 ${size}px Georgia, serif`; } lines.forEach((l, i) => ctx.fillText(l, w * .06, h * .45 + i * size * 1.05));
+  ctx.fillStyle = '#ffffffb0'; ctx.font = `italic ${h * .05}px Georgia, serif`; ctx.fillText(tagline || '', w * .06, h * .45 + lines.length * size * 1.05 + h * .04);
+  ctx.fillStyle = c1; ctx.font = `700 ${h * .055}px sans-serif`; ctx.fillText(`NOW BOOKING · ${time}`, w * .06, h * .92);
+}
+function clockCanvas(time) { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#0b0b10'; x.beginPath(); x.arc(128, 128, 120, 0, 7); x.fill(); x.strokeStyle = '#f2c46d'; x.lineWidth = 8; x.beginPath(); x.arc(128, 128, 116, 0, 7); x.stroke(); x.fillStyle = '#fff'; x.font = '700 58px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(time, 128, 132); return c; }
+class Auditorium {
+  constructor(canvas, { layout: L, seats, title, time }, cb) {
+    this.layout = L; this.seats = seats; this.cb = cb; this.engine = new Engine(canvas); const e = this.engine;
+    this.index = new Map(seats.map((s, i) => [s.id, i])); this.c1 = hex(title.c1); this.c2 = hex(title.c2); this.selected = new Set(); this.hover = null; this.touring = false;
+    this.buildRoom(title, time); this.buildSeats();
+    e.glowCol = mix(this.c1, [1, 1, 1], .25).map((v) => v * .9); e.glowPos = [0, L.focal.y * .8, L.focal.z + 1.5];
+    if (L.kind === 'cinema') { e.fog = [.025, .02, .03]; e.fogD = .016; e.amb = [.62, .58, .66]; } else if (L.kind === 'theatre') { e.fog = [.035, .02, .03]; e.fogD = .011; e.amb = [.6, .56, .62]; } else { e.fog = [.02, .02, .04]; e.fogD = .008; e.amb = [.55, .55, .66]; }
+    e.limits = { minR: 2.5, maxR: L.kind === 'cinema' ? 36 : 95 }; e.setCamera(L.camera.overview); this.refresh();
+    e.onPointer = (p) => { const s = this.pick(p), id = s ? s.id : null; if (id !== this.hover) { this.hover = id; this.refresh(); canvas.style.cursor = s && s.status ? 'not-allowed' : s ? 'pointer' : 'grab'; } cb.onHover && cb.onHover(s, p); };
+    e.onClick = (p) => { const s = this.pick(p); if (s) cb.onSeat(s); };
+  }
+  pick(p) { if (!p) return null; const ppm = this.engine.canvas.clientHeight / (2 * Math.tan(this.engine.fov / 2)); let best = null, bz = Infinity, bd = Infinity;
+    for (const s of this.seats) { const q = this.engine.project(s.x, s.y + .6, s.z); if (!q) continue; const rp = Math.max(7, .32 * ppm / q.d), d = (q.x - p.x) ** 2 + (q.y - p.y) ** 2; if (d > rp * rp) continue; if (q.d < bz - .4 || (Math.abs(q.d - bz) <= .4 && d < bd)) { best = s; bz = q.d; bd = d; } } return best; }
+  buildRoom(title, time) {
+    const e = this.engine, L = this.layout, F = L.focal, B = [], box = (c, s, col, em = 0, yaw = 0) => B.push({ p: c, s, c: Array.isArray(col) ? col : hex(col), e: em, yaw });
+    const arcSegs = (row, fn) => { const n = Math.max(1, Math.ceil((row.a1 - row.a0) / .09)), da = (row.a1 - row.a0) / n; for (let i = 0; i < n; i++) fn(row.a0 + da * (i + .5), row.r * da * 1.06); };
+    for (const row of L.rows) { if (row.y < .06) continue; const col = L.kind === 'cinema' ? '#1b1620' : '#16131a';
+      if (row.kind === 'line') { box([(row.x0 + row.x1) / 2, row.y / 2, row.z], [row.x1 - row.x0, row.y, row.depth], col); box([(row.x0 + row.x1) / 2, row.y + .012, row.z - row.depth / 2 + .03], [row.x1 - row.x0, .025, .05], '#ffb347', 1); }
+      else arcSegs(row, (t, len) => box([row.cx + row.r * Math.sin(t), row.y / 2, row.cz + row.r * Math.cos(t)], [len, row.y, row.depth], col, 0, t)); }
+    if (L.kind === 'cinema') {
+      const R = L.room, zMid = (R.zFront + R.zBack) / 2, len = R.zBack - R.zFront, w = R.w, h = R.h; box([0, -.25, zMid], [w, .5, len], '#1d0f16');
+      for (const sx of [-1, 1]) { box([sx * (w / 2 + .5), h / 2, zMid], [1, h, len], '#1a1b21');
+        for (let z = R.zFront + 1.2, i = 0; z < R.zBack - 1; z += 1.7, i++) { box([sx * (w / 2 - .12), h / 2 - .3, z], [.25, h - 3.2, 1], i % 2 ? '#2a2b33' : '#23242b'); box([sx * (w / 2 - .2), h / 2 - .3, z + .85], [.05, h - 3.4, .07], '#ffd9a0', 1); }
+        box([sx * (w / 2 - .1), .9, zMid], [.2, .12, len], '#ffb347', 1); box([sx * (w / 2 - .9), 5.2, R.zFront + 2.5], [.7, 1, .7], '#0c0c0f'); box([sx * (w / 2 - .9), 5.2, R.zFront + 7], [.7, 1, .7], '#0c0c0f'); box([sx * (F.w / 2 + 1.5), h / 2, -.9], [2.4, h, .6], '#6a0f1d'); }
+      box([0, h + .25, zMid], [w + 2, .5, len], '#0d0d12'); for (let z = R.zFront + 2; z < R.zBack; z += 3) { box([0, h - .25, z], [w, .5, .5], '#17181e'); box([0, h - .55, z], [w * .62, .05, .14], '#fff0d6', 1); }
+      box([0, h / 2, R.zFront - .5], [w + 2, h, 1], '#0f0f14'); box([0, h / 2, R.zBack + .5], [w + 2, h, 1], '#101015'); box([0, h - 2.6, R.zBack - .05], [1.4, .7, .05], '#ffc66b', 1); box([0, F.y, -.72], [F.w + .7, F.h + .7, .3], '#08080a'); box([0, .35, -.5], [F.w + 3, .7, 1.3], '#120b10');
+    } else {
+      const wall = L.kind === 'theatre' ? 54 : 60, wallH = L.kind === 'theatre' ? 22 : 30, span = L.kind === 'theatre' ? .95 : 1.5;
+      box([0, -.25, 10], [110, .5, 110], L.kind === 'theatre' ? '#150a0f' : '#0d0d13'); for (let a = -span; a < span; a += .08) box([wall * Math.sin(a), wallH / 2, wall * Math.cos(a)], [wall * .085, wallH, 1], '#0c0b10', 0, a);
+      if (L.kind === 'theatre') { const sh = F.height, d = F.depth; box([0, sh / 2, -d / 2], [F.w, sh, d], '#2b1a11'); box([0, sh + .01, .02], [F.w, .04, .06], '#ffd27a', 1);
+        for (const sx of [-1, 1]) { box([sx * (F.w / 2 + .9), 5.5, -.4], [1.6, 11, 1.6], '#8c6a2a'); box([sx * (F.w / 2 + 1), 5.5, -d + 1], [1.4, 9, .5], '#7a1220'); }
+        box([0, 11.2, -.4], [F.w + 4.2, 2, 1.6], '#8c6a2a'); box([0, 10.1, .45], [F.w + 1.5, .08, .1], '#ffe6a8', 1); box([0, 5.2, -d - .25], [F.w + 1, 10, .5], '#0a0608'); for (let i = -3; i <= 3; i++) box([i * 2.2, 10.6, .4], [.5, .35, .5], '#fff2c9', 1);
+      } else { const sh = F.height, d = F.depth, sw = F.width; box([0, sh / 2, -d / 2], [sw, sh, d], '#15151c'); box([0, sh + .02, .02], [sw, .06, .1], mix(this.c1, [1, 1, 1], .2), 1); box([0, F.y + .5, F.z - .4], [F.w + .8, F.h + .8, .4], '#07070a');
+        for (const sx of [-1, 1]) box([sx * (F.w / 2 + 3), 7, F.z + 1], [3, 12, .4], mix(this.c2, this.c1, .5), 1); box([0, 16, -4], [36, .5, .5], '#202028'); box([0, 16, -8], [36, .5, .5], '#202028');
+        for (let i = -8; i <= 8; i++) { const c = i % 2 ? this.c1 : this.c2; box([i * 2, 15.6, -4], [.55, .5, .55], mix(c, [1, 1, 1], .3), 1); if (i % 2 === 0) box([i * 1.5, 8, -3], [.1, 15, .1], mix(c, [.1, .1, .1], .1), 1); } }
+    }
+    e.addBatch(B); const cv = document.createElement('canvas'); cv.width = 1280; cv.height = Math.round(1280 * F.h / F.w); drawBanner(cv, { title: title.title, tagline: title.tagline, c1: title.c1, c2: title.c2, time, kind: F.type });
+    e.addQuad(cv, [F.x, F.y, F.z + .04], [F.w / 2, 0, 0], [0, F.h / 2, 0]); if (L.kind === 'cinema') e.addQuad(clockCanvas(time), [0, 8.6, 1.5], [.8, 0, 0], [0, .8, 0]);
+  }
+  buildSeats() {
+    const parts = [{ o: [0, .15, .05], s: [.36, .3, .34], dark: 1 }, { o: [0, .4, 0], s: [.5, .13, .48] }, { o: [0, .8, .25], s: [.5, .62, .1] }, { o: [-.29, .56, .02], s: [.06, .24, .44] }, { o: [.29, .56, .02], s: [.06, .24, .44] }];
+    this.parts = parts; const inst = []; for (const s of this.seats) { const c = Math.cos(s.yaw), sn = Math.sin(s.yaw); for (const p of parts) inst.push({ p: [s.x + c * p.o[0] + sn * p.o[2], s.y + p.o[1], s.z - sn * p.o[0] + c * p.o[2]], s: p.s, yaw: s.yaw, c: p.dark ? hex('#1c1c24') : [1, 1, 1], e: 0 }); }
+    this.batch = this.engine.addBatch(inst, true);
+  }
+  setSelected(ids) { this.selected = new Set(ids); this.refresh(); }
+  setStatus(id, st) { const i = this.index.get(id); if (i !== undefined) { this.seats[i].status = st; this.refresh(i); } }
+  refresh(only) { const e = this.engine, P = this.parts.length;
+    const apply = (i) => { const s = this.seats[i]; let col, em = 0; if (this.selected.has(s.id)) { col = STATE_COL.selected; em = 1; } else if (s.status === 'booked') col = STATE_COL.booked; else if (s.status === 'held') col = STATE_COL.held; else col = hex(this.layout.classes[s.cls].color);
+      if (s.id === this.hover && !s.status) { col = mix(col, [1, 1, 1], .55); em = 1; } for (let k = 0; k < P; k++) if (!this.parts[k].dark) e.setColor(this.batch, i * P + k, col, em); };
+    if (only !== undefined) apply(only); else for (let i = 0; i < this.seats.length; i++) apply(i); }
+  overview() { this.touring = false; return this.engine.flyTo(this.layout.camera.overview, 1300); }
+  viewFromSeat(id) { const s = this.seats[this.index.get(id)]; if (!s) return; this.touring = false; const F = this.layout.focal, eye = [s.x, s.y + 1.12, s.z + .05], d = [F.x - eye[0], F.y * (this.layout.kind === 'cinema' ? .85 : .5) - eye[1], F.z - eye[2]], l = Math.hypot(...d);
+    return this.engine.flyTo({ eye, look: [eye[0] + d[0] / l, eye[1] + d[1] / l, eye[2] + d[2] / l] }, 1500, { fp: true, fov: 1.12 }); }
+  async tour() { this.touring = true; for (const wp of this.layout.camera.tour) { if (!this.touring) return; await this.engine.flyTo(wp, 2600); } this.touring = false; }
+  destroy() { this.touring = false; this.engine.destroy(); }
+}
+
+/* ================= shared store (db capability, with in-page fallback) ================= */
+const live = { db: null, uid: null, canWrite: null, ready: null };
+live.ready = (async () => {
+  try {
+    const c = window.claude; if (!c || !c.use) return;
+    live.db = await c.use('db');
+    const user = await c.use('user');
+    if (user) { try { live.uid = await user.id(); } catch {} try { live.canWrite = user.can('data.write'); } catch {} }
+  } catch { live.db = null; }
+})();
+const local = { booked: new Map(), holds: new Map(), orders: [] };  // used only when db is unavailable
+const orderStore = () => live.db && live.uid ? live.db.collection('data/users/' + live.uid) : null;
+
+/* ================= UI ================= */
+const app = $('#app'); const S = { view: 'home', type: 'all', q: '', title: null, day: null, show: null, order: null };
+let cleanup = null;
+function go(view, p) { if (cleanup) cleanup(); cleanup = null; Object.assign(S, { view }, p || {}); scrollTo(0, 0); render(); }
+function poster(t, mini) { return `<div class="poster" style="--c1:${esc(t.c1)};--c2:${esc(t.c2)}">${mini ? '' : `<span class="chip">${TYPE[t.type]}</span><b>${esc(t.title)}</b>`}</div>`; }
+function renderTop() { $('#top').innerHTML = `<button class="logo" data-go="home" aria-label="rocket.io home"><i><svg width="18" height="18" viewBox="0 0 32 32"><path d="M16 3c5 4 7 10 6 17l-4 4h-4l-4-4c-1-7 1-13 6-17z" fill="#1a0800"/><circle cx="16" cy="13" r="2.6" fill="#ff6a3d"/></svg></i><span>rocket<b>.io</b></span></button>
+  <nav class="nav"><button data-go="home" data-type="movie">Movies</button><button data-go="home" data-type="event">Events</button><button data-go="home" data-type="show">Shows</button><button data-go="orders" class="${S.view === 'orders' ? 'on' : ''}">My bookings</button></nav>`; }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return; e.preventDefault(); const p = {}; if (b.dataset.type) p.type = b.dataset.type; if (b.dataset.go === 'home' && !b.dataset.type) p.type = 'all'; if (b.dataset.show) p.show = SHOWS.find((s) => s.key === b.dataset.show); if (b.dataset.title) p.title = TITLES[+b.dataset.title]; if (b.dataset.order) p.order = b.dataset.order; go(b.dataset.go, p); });
+function render() { renderTop(); ({ home, titlePage, book, ticket, orders })[S.view](); }
+const nextShow = (t) => SHOWS.find((s) => s.title === t);
+const fromPrice = (t) => { const s = nextShow(t); return s ? Math.round(s.base * Math.min(...Object.values(venueData(s.venue).layout.classes).map((c) => c.mult))) : 0; };
+
+function home() {
+  const feat = TITLES.find((t) => t.featured && t.type === 'movie'), live_ = TITLES.filter((t) => nextShow(t));
+  app.innerHTML = `<section class="hero gut" style="--c1:${feat.c1};--c2:${feat.c2}"><div class="in"><span class="tag">${TYPE[feat.type]} · Now booking</span><h1>${esc(feat.title)}</h1><p>${esc(feat.tagline)}</p><button class="btn" data-go="titlePage" data-title="${feat.idx}">Pick your seat in 3D</button></div></section>
+  <div class="wrap gut"><div class="bar"><div class="tabs" role="group" aria-label="Filter by type"></div><input class="search" id="q" type="search" placeholder="Search titles or genres" aria-label="Search"></div><div class="grid" id="grid"></div></div>`;
+  const tabs = $('.tabs'), grid = $('#grid'), paint = () => {
+    tabs.innerHTML = [['all', 'All'], ['movie', 'Movies'], ['event', 'Events'], ['show', 'Shows']].map(([k, l]) => `<button data-k="${k}" aria-pressed="${S.type === k}">${l}</button>`).join('');
+    const list = live_.filter((t) => (S.type === 'all' || t.type === S.type) && (!S.q || `${t.title} ${t.genre} ${t.tagline}`.toLowerCase().includes(S.q)));
+    grid.innerHTML = list.length ? list.map((t) => { const n = nextShow(t); return `<button class="card" data-go="titlePage" data-title="${t.idx}">${poster(t)}<div class="meta"><h3>${esc(t.title)}</h3><div class="muted small">${esc(t.genre)} · ${t.dur} min</div><div class="small" style="margin-top:7px">From <b>${money(fromPrice(t))}</b> · ${fmtDay(n.at)} ${fmtTime(n.at)}</div></div></button>`; }).join('') : '<p class="muted">Nothing matches your search.</p>'; };
+  tabs.onclick = (e) => { const b = e.target.closest('button'); if (b) { S.type = b.dataset.k; paint(); } };
+  $('#q').value = S.q; $('#q').oninput = (e) => { S.q = e.target.value.trim().toLowerCase(); paint(); }; paint();
+}
+function titlePage() {
+  const t = S.title, list = SHOWS.filter((s) => s.title === t), days = [...new Set(list.map((s) => s.at.slice(0, 10)))]; if (!S.day || !days.includes(S.day)) S.day = days[0];
+  app.innerHTML = `<div class="wrap gut"><div class="detail"><div>${poster(t)}</div><div><span class="chip">${TYPE[t.type]}</span><h1>${esc(t.title)}</h1><p class="muted" style="font-size:18px;margin:0">${esc(t.tagline)}</p>
+  <div class="pills"><span class="chip">${esc(t.genre)}</span><span class="chip">${t.dur} min</span><span class="chip">${esc(t.rating)}</span></div><p style="max-width:62ch;line-height:1.6">${esc(t.desc)}</p><p class="muted small">${esc(t.credits)}</p>
+  <h3 style="margin:24px 0 0">Choose a date</h3><div class="dates" id="dates"></div><div class="shows" id="shows"></div></div></div></div>`;
+  const paint = () => { $('#dates').innerHTML = days.map((d) => `<button class="dchip" data-d="${d}" aria-pressed="${d === S.day}"><small>${fmtDay(d)}</small><b>${fmtShort(d)}</b></button>`).join('');
+    $('#shows').innerHTML = list.filter((s) => s.at.startsWith(S.day)).map((s) => { const L = venueData(s.venue).layout, ms = Object.values(L.classes).map((c) => c.mult), lo = Math.round(s.base * Math.min(...ms)), hi = Math.round(s.base * Math.max(...ms));
+      return `<div class="show"><div class="t">${fmtTime(s.at)}</div><div><div>${esc(VENUES[s.venue].name)}</div><div class="muted small">${money(lo)} to ${money(hi)}</div></div><button class="btn" data-go="book" data-show="${s.key}">Select seats</button></div>`; }).join(''); };
+  $('#dates').onclick = (e) => { const b = e.target.closest('[data-d]'); if (b) { S.day = b.dataset.d; paint(); } }; paint();
+}
+
+/* ---------- booking page ---------- */
+function bestAvailable(seats, n, classes) {
+  const rows = new Map(); for (const s of seats) if (!s.status) { const k = s.section + '|' + s.row; (rows.get(k) || rows.set(k, []).get(k)).push(s); }
+  const ds = seats.map((s) => Math.hypot(s.x, s.z + 8)), lo = Math.min(...ds), hi = Math.max(...ds), ideal = lo + .42 * (hi - lo); let best = null, bs = Infinity;
+  for (const row of rows.values()) { row.sort((a, b) => a.x - b.x); for (let i = 0; i + n <= row.length; i++) { const w = row.slice(i, i + n); let ok = true; for (let k = 1; k < n; k++) if (Math.hypot(w[k].x - w[k - 1].x, w[k].z - w[k - 1].z) > .95) { ok = false; break; } if (!ok) continue;
+    const cx = w.reduce((a, s) => a + s.x, 0) / n, cz = w.reduce((a, s) => a + s.z, 0) / n, d = Math.hypot(cx, cz + 8), sc = Math.abs(d - ideal) + 7 * Math.abs(cx) / d + (classes[w[0].cls].mult < .7 ? 3 : 0); if (sc < bs) { bs = sc; best = w; } } }
+  return best ? best.map((s) => s.id) : null;
+}
+function book() {
+  const show = S.show, t = show.title, V = VENUES[show.venue], { layout: L, seats: base } = venueData(show.venue), pre = presold(show), key = show.key;
+  const seats = base.map((s) => ({ ...s, status: pre.has(s.id) ? 'booked' : null })), byId = new Map(seats.map((s) => [s.id, s])), time = fmtTime(show.at), day = show.at.slice(0, 10);
+  const sameDay = SHOWS.filter((s) => s.title === t && s.at.startsWith(day)), days = [...new Set(SHOWS.filter((s) => s.title === t).map((s) => s.at.slice(0, 10)))];
+  const st = { selected: [], count: 2, hold: null, step: 'select', busy: false, error: '', timer: null, form: { name: store.get('rkt.name') || '', email: store.get('rkt.email') || '' } };
+  const shared = { booked: new Set(), held: new Map() }, unsubs = []; let aud = null, mapRefresh = null, dead = false;
+  const price = (cls) => seatPrice(show, L, cls), short = (s) => `${s.section === 'Auditorium' ? '' : s.section.replace('Lower ', 'L ').replace(' Ring', '') + ' '}${s.row}${s.number}`;
+  const seatName = (s) => `${s.section === 'Auditorium' ? '' : s.section + ' · '}Row ${s.row} · Seat ${s.number}`;
+  app.innerHTML = `<div class="book"><div class="stage" id="stage"><canvas id="cv" aria-label="3D seat map. Drag to look around, scroll to zoom, click a seat to select it."></canvas>
+    <div class="tools"><button class="tbtn" data-a="overview">Overview</button><button class="tbtn" data-a="seatview" disabled>View from my seat</button><button class="tbtn" data-a="tour">Tour the ${V.kind === 'cinema' ? 'auditorium' : V.kind}</button><span class="sp"></span><button class="tbtn sq" data-a="zin" aria-label="Zoom in">+</button><button class="tbtn sq" data-a="zout" aria-label="Zoom out">−</button><button class="tbtn sq" data-a="full" aria-label="Fullscreen">⛶</button></div>
+    <div class="hint">Drag to look around · scroll to zoom · click a seat</div><div class="legend">${Object.entries(L.classes).map(([n, c]) => `<div><i class="sw" style="background:${c.color}"></i>${esc(n)}<span class="muted" style="margin-left:auto">${money(price(n))}</span></div>`).join('')}<div><i class="sw" style="background:#37ffa0"></i>Selected</div><div><i class="sw" style="background:#2b2e38"></i>Unavailable</div></div><div class="tip" id="tip" hidden></div></div><aside class="side" id="side"></aside></div>`;
+  const stage = $('#stage'), side = $('#side'), tip = $('#tip'), canvas = $('#cv');
+  const unavailable = (s) => !!s.status && !st.selected.includes(s.id);
+  try { aud = new Auditorium(canvas, { layout: L, seats, title: { title: t.title, tagline: t.tagline, c1: t.c1, c2: t.c2 }, time }, { onSeat: toggle, onHover: (s, p) => { if (!s || !p) { tip.hidden = true; return; } tip.hidden = false; tip.style.left = p.x + 'px'; tip.style.top = p.y + 'px'; tip.innerHTML = `<b>${esc(seatName(s))}</b>${esc(s.cls)} · ${s.status ? '<span style="color:var(--bad)">Unavailable</span>' : money(price(s.cls))}`; } }); }
+  catch (e) { stage.innerHTML = `<div class="loading" style="height:100%;padding:16px;text-align:center">3D view needs WebGL2 (${esc(e.message)}). Use “Choose from the map” instead.</div>`; }
+  const canBook = () => live.canWrite !== false;
+  const freeCount = () => seats.filter((s) => !s.status).length;
+
+  function setSelected(ids) { st.selected = ids; aud && aud.setSelected(ids); renderSide(); mapRefresh && mapRefresh(); }
+  function toggle(a) { const s = byId.get(a.id);
+    if (st.step !== 'select') return toast('Release your hold first to change seats', 'bad');
+    if (st.selected.includes(s.id)) return setSelected(st.selected.filter((x) => x !== s.id));
+    if (s.status) return toast('That seat is not available', 'bad');
+    if (st.selected.length >= MAX_SEATS) return toast(`Maximum ${MAX_SEATS} seats per booking`, 'bad');
+    if (st.selected.length >= st.count) st.count = st.selected.length + 1; setSelected([...st.selected, s.id]); }
+  function recompute() { // merge pre-sold + shared booked + other people's live holds
+    const now = Date.now(); let dropped = [];
+    for (const s of seats) { let v = pre.has(s.id) || shared.booked.has(s.id) ? 'booked' : null; if (!v) { const h = shared.held.get(s.id); if (h && h.until > now && h.holder !== SID) v = 'held'; }
+      if (v !== s.status) { s.status = v; aud && aud.setStatus(s.id, v); if (v && st.selected.includes(s.id)) dropped.push(s); } }
+    if (dropped.length) { st.selected = st.selected.filter((id) => !dropped.some((d) => d.id === id)); aud && aud.setSelected(st.selected); toast(`Seat ${short(dropped[0])} was just taken`, 'bad'); if (st.step === 'checkout') { expire(true); } }
+    const el = side.querySelector('#left'); if (el) el.textContent = `${freeCount()} seats left`; mapRefresh && mapRefresh(); renderSide(true);
+  }
+  // live subscriptions to the shared database
+  live.ready.then(() => { if (dead) return; const db = live.db; if (!db) { side.querySelector('#mode') && (side.querySelector('#mode').hidden = false); return; }
+    unsubs.push(db.collection('booked').where('show', '==', key).onSnapshot((q) => { shared.booked = new Set(q.docs.map((d) => d.data().seat)); recompute(); }, () => {}));
+    unsubs.push(db.collection('holds').where('show', '==', key).onSnapshot((q) => { shared.held = new Map(q.docs.map((d) => [d.data().seat, d.data()])); recompute(); }, () => {}));
+    renderSide(); });
+  const sweeper = setInterval(() => recompute(), 5000);
+
+  let lastSide = '';
+  function renderSide(soft) {
+    if (soft && st.step === 'checkout') return; if (soft && document.activeElement && side.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;
+    const lines = st.selected.map((id) => byId.get(id)), sub = lines.reduce((a, s) => a + price(s.cls), 0), fee = Math.round(sub * FEE);
+    const head = `<div class="mini">${poster(t, 1)}<div><h2>${esc(t.title)}</h2><div class="muted small">${esc(t.genre)} · ${t.dur} min · ${esc(t.rating)}</div><div class="muted small">${esc(V.name)}</div></div></div>`;
+    let html;
+    if (st.step === 'checkout') { const h = st.hold, left = Math.max(0, Math.round((h.until - Date.now()) / 1000));
+      html = head + `<div class="step"><h4>Your details</h4><div class="timer"><span>Seats held for</span><b id="clock">${Math.floor(left / 60)}:${pad(left % 60)}</b></div><div class="seatlist">${h.ids.map((id) => { const s = byId.get(id); return `<span class="seatpill">${esc(short(s))} · ${money(price(s.cls))}</span>`; }).join('')}</div></div>
+      <form id="pay" novalidate><label class="field">Full name<input id="f-name" name="name" autocomplete="name" value="${esc(st.form.name)}"></label><label class="field">Email<input id="f-email" name="email" type="email" autocomplete="email" value="${esc(st.form.email)}"></label>
+      <div class="totals"><div><span>Tickets (${h.ids.length})</span><span>${money(h.sub)}</span></div><div><span>Booking fee</span><span>${money(h.fee)}</span></div><div class="grand"><span>Total</span><span>${money(h.sub + h.fee)}</span></div></div>
+      <div class="err" id="err">${esc(st.error)}</div><button class="btn block" ${st.busy ? 'disabled' : ''}>${st.busy ? 'Confirming…' : `Confirm and pay ${money(h.sub + h.fee)} (demo)`}</button>
+      <button type="button" class="btn ghost block" style="margin-top:10px" data-a="release">Change seats</button><p class="muted small">Demo checkout: no payment is taken.</p></form>`;
+    } else {
+      html = head + `<div class="step"><h4>Show date</h4><div class="row">${days.map((d) => `<button class="dchip" data-day="${d}" aria-pressed="${d === day}"><small>${fmtDay(d)}</small><b>${fmtShort(d)}</b></button>`).join('')}</div></div>
+      <div class="step"><h4>Showtime</h4><div class="row">${sameDay.map((s) => `<button class="tchip" data-key="${s.key}" aria-pressed="${s.key === key}">${fmtTime(s.at)}<small>${esc(VENUES[s.venue].name.replace('Lumiere Grand Cinema, ', ''))}</small></button>`).join('')}</div></div>
+      <div class="step"><h4>Choose your seats <span id="left" class="muted" style="text-transform:none;letter-spacing:0">${freeCount()} seats left</span></h4>
+        <div class="row" style="align-items:center;justify-content:space-between"><div class="stepper"><button data-a="dec" aria-label="Fewer tickets">−</button><span>${st.count}</span><button data-a="inc" aria-label="More tickets">+</button></div><button class="btn ghost sm" data-a="best">Best available</button><button class="btn ghost sm" data-a="map">Choose from the map</button></div>
+        <div class="seatlist">${lines.length ? lines.map((s) => `<span class="seatpill">${esc(short(s))} · ${money(price(s.cls))}<button data-rm="${s.id}" aria-label="Remove seat ${esc(short(s))}">×</button></span>`).join('') : '<span class="muted small">Click seats in the 3D view or use Best available.</span>'}</div></div>
+      ${!live.db ? '<div class="note" id="mode">Bookings made here are not shared with other viewers because the shared database is unavailable in this view.</div>' : ''}
+      ${!canBook() ? '<div class="note">You have view-only access to this page, so booking is switched off. Ask the owner for Contributor access.</div>' : ''}
+      <div class="totals"><div><span>Tickets (${lines.length})</span><span>${money(sub)}</span></div><div><span>Booking fee (${FEE * 100}%)</span><span>${money(fee)}</span></div><div class="grand"><span>Total</span><span>${money(sub + fee)}</span></div></div>
+      <div class="err" id="err">${esc(st.error)}</div><button class="btn block" data-a="hold" ${lines.length && !st.busy && canBook() ? '' : 'disabled'}>${st.busy ? 'Holding seats…' : 'Hold seats and continue'}</button>`;
+    }
+    if (html !== lastSide) { side.innerHTML = html; lastSide = html; } const sv = app.querySelector('[data-a=seatview]'); if (sv) sv.disabled = !st.selected.length;
+  }
+
+  // ----- hold / pay -----
+  const dk = (c, id) => `${c}/${key}__${id}`;
+  async function holdSeats() {
+    st.busy = true; st.error = ''; renderSide(); const ids = [...st.selected], until = Date.now() + HOLD_MS, got = [];
+    try {
+      if (live.db) {
+        for (const id of ids) { if ((await live.db.doc(dk('booked', id)).get()).exists) throw Object.assign(new Error('taken'), { id });
+          const ref = live.db.doc(dk('holds', id)), r = await ref.acquire({ holder: SID, ttlMs: HOLD_MS, data: { show: key, seat: id, holder: SID, until } }); if (!r.acquired) throw Object.assign(new Error('taken'), { id }); got.push(ref); }
+      } else ids.forEach((id) => local.holds.set(dk('holds', id), until));
+      const sub = ids.reduce((a, id) => a + price(byId.get(id).cls), 0); st.hold = { ids, until, sub, fee: Math.round(sub * FEE) }; st.step = 'checkout';
+      clearInterval(st.timer); st.timer = setInterval(() => { const left = Math.round((st.hold.until - Date.now()) / 1000), c = $('#clock'); if (c) c.textContent = `${Math.floor(Math.max(0, left) / 60)}:${pad(Math.max(0, left) % 60)}`; if (left <= 0) expire(); }, 1000);
+      aud && aud.viewFromSeat(ids[0]);
+    } catch (e) {
+      for (const r of got) { try { await r.delete(); } catch {} }
+      if (e.id) { const s = byId.get(e.id); s.status = 'held'; aud && aud.setStatus(e.id, 'held'); st.selected = st.selected.filter((x) => x !== e.id); aud && aud.setSelected(st.selected); st.error = `Seat ${short(s)} was just taken. Pick another.`; }
+      else st.error = e && e.code === 'invalid_argument' ? 'Your access level does not allow booking.' : 'Could not hold those seats. Try again.';
+    }
+    st.busy = false; lastSide = ''; renderSide();
+  }
+  async function dropHold(ids) { if (live.db) { for (const id of ids) { try { await live.db.doc(dk('holds', id)).delete(); } catch {} } } else ids.forEach((id) => local.holds.delete(dk('holds', id))); }
+  function expire(silent) { clearInterval(st.timer); const h = st.hold; st.hold = null; st.step = 'select'; if (h) dropHold(h.ids); if (!silent) toast('Your hold expired. Choose your seats again.', 'bad'); aud && aud.overview(); lastSide = ''; renderSide(); }
+  async function release() { clearInterval(st.timer); const h = st.hold; st.hold = null; st.step = 'select'; lastSide = ''; renderSide(); aud && aud.overview(); if (h) await dropHold(h.ids); }
+  async function pay(form) {
+    const name = form.name.value.trim(), email = form.email.value.trim(); st.form = { name, email };
+    if (name.length < 2) { st.error = 'Enter your name.'; return $('#err').textContent = st.error; } if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { st.error = 'Enter a valid email address.'; return $('#err').textContent = st.error; }
+    store.set('rkt.name', name); store.set('rkt.email', email); st.busy = true; st.error = ''; lastSide = ''; renderSide(); const h = st.hold, ref = 'RKT-' + Array.from(crypto.getRandomValues(new Uint8Array(4))).map((b) => pad(b.toString(16).toUpperCase())).join('');
+    try {
+      if (Date.now() > h.until) throw Object.assign(new Error('expired'), { expired: true });
+      const lines = h.ids.map((id) => byId.get(id)), order = { ref, key, title: t.title, idx: t.idx, at: show.at, venue: V.name, seats: lines.map(seatLabel), ids: h.ids, total: h.sub + h.fee, fee: h.fee, name, email, status: 'confirmed', created: Date.now() };
+      if (live.db) { for (const id of h.ids) await live.db.doc(dk('booked', id)).set({ show: key, seat: id, ref, at: Date.now() }); for (const id of h.ids) { try { await live.db.doc(dk('holds', id)).delete(); } catch {} }
+        const os = orderStore(); if (os) await os.doc(ref).set(order); else local.orders.push(order); }
+      else { h.ids.forEach((id) => local.booked.set(dk('booked', id), 1)); local.orders.push(order); }
+      st.hold = null; clearInterval(st.timer); go('ticket', { order: ref, orderData: order });
+    } catch (e) { st.busy = false; if (e.expired) return expire(); st.error = 'Could not confirm the booking. Your seats are still held, try again.'; lastSide = ''; renderSide(); }
+  }
+
+  // ----- map modal -----
+  function openMap() { const m = seatMapModal({ title: t.title, when: `${fmtLong(day)} · ${time}`, layout: L, seats, classes: L.classes, isSelected: (id) => st.selected.includes(id), isBlocked: (s) => unavailable(s), onToggle: (s) => toggle(s), count: () => st.selected.length, onClose: () => { mapRefresh = null; } }); mapRefresh = m.refresh; }
+
+  side.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.day) { const pick = SHOWS.filter((s) => s.title === t && s.at.startsWith(b.dataset.day)), same = pick.find((s) => s.at.slice(11) === show.at.slice(11)) || pick[0]; if (same && same !== show) go('book', { show: same }); }
+    else if (b.dataset.key) { const s = SHOWS.find((x) => x.key === b.dataset.key); if (s && s !== show) go('book', { show: s }); }
+    else if (b.dataset.rm) setSelected(st.selected.filter((x) => x !== +b.dataset.rm));
+    else if (b.dataset.a === 'inc') { st.count = Math.min(MAX_SEATS, st.count + 1); lastSide = ''; renderSide(); }
+    else if (b.dataset.a === 'dec') { st.count = Math.max(1, st.count - 1); if (st.selected.length > st.count) setSelected(st.selected.slice(0, st.count)); else { lastSide = ''; renderSide(); } }
+    else if (b.dataset.a === 'best') { const pick = bestAvailable(seats, st.count, L.classes); if (!pick) return toast('No block of seats that size is free. Try fewer tickets or the map.', 'bad'); setSelected(pick); aud && aud.viewFromSeat(pick[0]); }
+    else if (b.dataset.a === 'map') openMap(); else if (b.dataset.a === 'hold') holdSeats(); else if (b.dataset.a === 'release') release(); });
+  side.addEventListener('submit', (e) => { e.preventDefault(); if (e.target.id === 'pay' && !st.busy) pay(e.target); });
+  $('.tools').addEventListener('click', (e) => { const a = e.target.closest('button') && e.target.closest('button').dataset.a; if (!a || !aud) return;
+    if (a === 'overview') aud.overview(); else if (a === 'zin') aud.engine.zoom(.8); else if (a === 'zout') aud.engine.zoom(1.25); else if (a === 'seatview' && st.selected.length) aud.viewFromSeat(st.selected[0]); else if (a === 'tour') aud.tour();
+    else if (a === 'full') { (document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen && stage.requestFullscreen()).catch && 0; } });
+  canvas.addEventListener('pointerdown', () => { if (aud) aud.touring = false; });
+  renderSide();
+  cleanup = () => { dead = true; clearInterval(sweeper); clearInterval(st.timer); unsubs.forEach((u) => { try { u(); } catch {} }); aud && aud.destroy(); const m = $('.modal'); m && m.remove(); if (st.hold) dropHold(st.hold.ids); };
+}
+
+/* ---------- seat map modal ---------- */
+function seatMapModal(o) {
+  const { seats, layout: L, classes } = o, R = .27, xs = seats.map((s) => s.x), zs = seats.map((s) => s.z), minX = Math.min(...xs), maxX = Math.max(...xs), minZ = Math.min(...zs), maxZ = Math.max(...zs), cinema = L.kind === 'cinema', pad_ = cinema ? 2 : 3, top = cinema ? 6 : 7;
+  const vb = [minX - pad_ - 1.5, minZ - top, maxX - minX + 2 * pad_ + 3, maxZ - minZ + top + pad_], fw = Math.min(L.focal.w, (maxX - minX) * .9), fy = minZ - 4.2, ends = new Map(), secs = new Map();
+  for (const s of seats) { const k = s.section + '|' + s.row, r = ends.get(k) || { a: s, b: s }; if (s.x < r.a.x) r.a = s; if (s.x > r.b.x) r.b = s; ends.set(k, r); const g = secs.get(s.section) || { x: 0, n: 0, top: s, bottom: s }; g.x += s.x; g.n++; if (s.z < g.top.z) g.top = s; if (s.z > g.bottom.z) g.bottom = s; secs.set(s.section, g); }
+  const svg = `<svg viewBox="${vb.join(' ')}" role="group" aria-label="Seat map"><path d="M ${-fw / 2} ${fy} Q 0 ${fy - 1.6} ${fw / 2} ${fy}" fill="none" stroke="#f2c46d" stroke-width=".25" stroke-linecap="round"/><text x="0" y="${fy + 1.4}" text-anchor="middle" font-size="${cinema ? .8 : 1.1}" letter-spacing=".2">${L.focal.type === 'screen' ? 'CINEMA SCREEN' : 'STAGE'}</text>
+  ${seats.map((s) => `<circle data-id="${s.id}" cx="${s.x}" cy="${s.z}" r="${R}"><title>${esc(seatLabel(s))}</title></circle>`).join('')}
+  ${cinema ? seats.map((s) => `<text x="${s.x}" y="${s.z + .1}" text-anchor="middle" font-size=".28" style="fill:#fff;opacity:.85">${s.number}</text>`).join('') : ''}
+  ${cinema ? [...ends.values()].map((r) => `<text x="${r.a.x - .9}" y="${r.a.z + .14}" text-anchor="end" font-size=".45">${esc(r.a.row)}</text><text x="${r.b.x + .9}" y="${r.b.z + .14}" font-size=".45">${esc(r.a.row)}</text>`).join('')
+    : [...secs.entries()].map(([n, g]) => { const c = Math.abs(g.x / g.n) < 3; return `<text x="${c ? g.x / g.n : g.top.x}" y="${c ? g.bottom.z + 1.4 : g.top.z - 1.6}" text-anchor="middle" font-size=".95" letter-spacing=".1">${esc(n.toUpperCase())}</text>`; }).join('')}</svg>`;
+  const el = document.createElement('div'); el.className = 'modal'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Choose from the map');
+  el.innerHTML = `<div class="sheet ${cinema ? '' : 'wide'}" style="${cinema ? 'width:min(680px,100%)' : ''}"><header><div><div class="muted small">Choose from the map</div><h2>Your seat, your view</h2><div class="muted small" id="sub"></div></div><button class="x" aria-label="Close">✕</button></header><div class="map">${svg}</div>
+  <div class="row small" style="margin-top:12px;gap:14px;align-items:center">${Object.entries(classes).map(([n, c]) => `<span><i class="sw" style="background:${c.color}"></i> ${esc(n)}</span>`).join('')}<span><i class="sw" style="background:#37ffa0"></i> Selected</span><span><i class="sw" style="background:#2b2e38"></i> Unavailable</span><button class="btn sm" style="margin-left:auto" data-done>Done</button></div></div>`;
+  document.body.append(el); const byId = new Map(seats.map((s) => [s.id, s])), circles = new Map([...el.querySelectorAll('circle')].map((c) => [+c.dataset.id, c]));
+  const refresh = () => { for (const [id, c] of circles) { const s = byId.get(id); let fill = classes[s.cls].color; if (o.isSelected(id)) fill = '#37ffa0'; else if (o.isBlocked(s)) fill = s.status === 'held' ? '#9a6a1c' : '#2b2e38'; c.setAttribute('fill', fill); c.style.cursor = o.isBlocked(s) ? 'not-allowed' : 'pointer'; if (o.isSelected(id)) { c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', '.12'); } else c.removeAttribute('stroke'); }
+    const n = o.count(); el.querySelector('#sub').textContent = `${o.title} · ${o.when} · ${n} selected seat${n === 1 ? '' : 's'}`; };
+  const close = () => { document.removeEventListener('keydown', onKey); el.remove(); o.onClose && o.onClose(); }, onKey = (e) => { if (e.key === 'Escape') close(); }; document.addEventListener('keydown', onKey);
+  el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('.x') || e.target.closest('[data-done]')) return close(); const c = e.target.closest('circle'); if (c) o.onToggle(byId.get(+c.dataset.id)); });
+  refresh(); el.querySelector('.x').focus(); return { refresh, close };
+}
+
+/* ---------- ticket + my bookings ---------- */
+async function findOrder(ref) {
+  if (S.orderData && S.orderData.ref === ref) return S.orderData;
+  const l = local.orders.find((o) => o.ref === ref); if (l) return l; const os = orderStore(); if (os) { try { const d = await os.doc(ref).get(); if (d.exists) return d.data(); } catch {} } return null;
+}
+async function ticket() {
+  app.innerHTML = '<div class="loading">Loading ticket…</div>'; await live.ready; let o = await findOrder(S.order); if (!o) { app.innerHTML = '<div class="wrap gut"><div class="panel">That booking could not be found.</div></div>'; return; }
+  const paint = () => { const t = TITLES[o.idx], cancelled = o.status === 'cancelled', canCancel = !cancelled && new Date(o.at.replace(' ', 'T') + ':00') - Date.now() > 2 * 3600e3;
+    app.innerHTML = `<div class="wrap gut">${S.fresh ? `<div class="panel" style="max-width:760px;margin:0 auto 18px;border-color:var(--ok)"><b>You’re going.</b> <span class="muted">Booking confirmed${live.db && live.uid ? ' and saved under My bookings' : ''}.</span></div>` : ''}
+    <div class="ticket">${poster(t)}<div class="body"><span class="status ${cancelled ? 'cancelled' : ''}">${cancelled ? 'Cancelled' : 'Confirmed'}</span><h1>${esc(o.title)}</h1>
+    <dl><dt>When</dt><dd>${fmtLong(o.at)} · ${fmtTime(o.at)}</dd><dt>Where</dt><dd>${esc(o.venue)}, London</dd><dt>Seats</dt><dd>${o.seats.map(esc).join(', ')}</dd><dt>Name</dt><dd>${esc(o.name)}</dd><dt>Total</dt><dd>${money(o.total)} <span class="muted small">(incl. ${money(o.fee)} fee)</span></dd></dl>
+    <div class="ref">${esc(o.ref)}</div><p class="muted small">Show this reference at the door.</p><div class="row" style="margin-top:12px">${canCancel ? '<button class="btn ghost sm" data-a="cancel" id="cancel">Cancel booking</button>' : ''}<button class="btn ghost sm" data-go="home">Book more</button></div><div class="err" id="err"></div></div></div></div>`;
+    const c = $('#cancel'); if (c) c.onclick = async () => { c.disabled = true; try { if (live.db) { for (const id of o.ids) await live.db.doc(`booked/${o.key}__${id}`).delete(); const os = orderStore(); if (os) await os.doc(o.ref).update({ status: 'cancelled' }); } else o.ids.forEach((id) => local.booked.delete(`booked/${o.key}__${id}`)); o = { ...o, status: 'cancelled' }; const li = local.orders.findIndex((x) => x.ref === o.ref); if (li >= 0) local.orders[li] = o; toast(`Cancelled. ${money(o.total)} refunded (demo).`, 'ok'); paint(); } catch { c.disabled = false; $('#err').textContent = 'Could not cancel. Try again.'; } }; };
+  paint(); S.fresh = false;
+}
+async function orders() {
+  app.innerHTML = '<div class="wrap gut"><h1 style="font:400 48px/1 var(--display);margin:0 0 16px">My bookings</h1><div class="orders" id="ol"><div class="loading">Loading…</div></div></div>'; await live.ready; let list = [...local.orders];
+  const os = orderStore(); if (os) { try { const q = await os.get(); list = [...q.docs.map((d) => d.data()), ...list.filter((l) => !q.docs.some((d) => d.id === l.ref))]; } catch {} }
+  list.sort((a, b) => b.created - a.created);
+  $('#ol').innerHTML = list.length ? list.map((o) => `<button class="order" data-go="ticket" data-order="${esc(o.ref)}"><div><b>${esc(o.title)}</b><div class="muted small">${fmtShort(o.at)} · ${fmtTime(o.at)} · ${esc(o.seats.join(', '))}</div></div><span class="status ${o.status === 'cancelled' ? 'cancelled' : ''}">${esc(o.status === 'cancelled' ? 'Cancelled' : o.ref)}</span></button>`).join('') : `<div class="panel"><b>No bookings yet.</b><p class="muted">${live.uid ? 'Pick a title and choose your seats. Your tickets will show up here.' : 'Bookings made in this view show up here until you close the page.'}</p><button class="btn" data-go="home">Browse titles</button></div>`;
+}
+S.fresh = false; const _go = go; go = function (v, p) { if (v === 'ticket' && p && p.orderData) S.fresh = true; _go(v, p); };
+render();
+</script>
