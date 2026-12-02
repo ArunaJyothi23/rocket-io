@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: rocket-io-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: APP_TZ
+        value: Europe/London
