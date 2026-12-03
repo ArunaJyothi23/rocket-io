@@ -11,7 +11,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.join(here, '..', 'web');
 const CLIENT_DIST = path.join(here, '..', 'client', 'dist');
 const DINING_ROUTE_RE = /^\/(?:dining|r\/[\w-]+|reservation\/[\w-]+|admin\/restaurant\/[\w-]+)\/?$/;
-const isDiningAsset = (p) => p === '/styles.css' || p.startsWith('/js/');
+const isDiningAsset = (p) => p === '/styles.css' || p === '/logo.jpg' || p.startsWith('/js/');
 export const CONFIG = {
   holdMs: Number(process.env.HOLD_MS || 5 * 60 * 1000),
   maxSeats: 8,

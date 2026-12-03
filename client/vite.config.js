@@ -14,6 +14,7 @@ export default defineConfig({
       '/admin/restaurant': { target: 'http://localhost:3000', changeOrigin: true },
       '/js': { target: 'http://localhost:3000', changeOrigin: true },
       '/styles.css': { target: 'http://localhost:3000', changeOrigin: true },
+      '/logo.jpg': { target: 'http://localhost:3000', changeOrigin: true },
     },
   },
   build: { outDir: 'dist', chunkSizeWarningLimit: 900 },

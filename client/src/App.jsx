@@ -13,7 +13,7 @@ import Admin from './pages/Admin.jsx';
 function Top() {
   const { pathname } = useLocation();
   return (
-    <header id="top">
+    <header id="top" className="top">
       <Link className="logo" to="/" aria-label="Home">
         <img src={logoImg} alt="Logo" className="logo-img" />
       </Link>

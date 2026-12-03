@@ -33,6 +33,10 @@
       "destination": "https://rocket-io.onrender.com/styles.css"
     },
     {
+      "source": "/logo.jpg",
+      "destination": "https://rocket-io.onrender.com/logo.jpg"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

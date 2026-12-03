@@ -36,7 +36,7 @@ addEventListener('popstate', render);
 function renderTop(path) {
   const link = (href, label, on) => `<a href="${href}" data-link class="${on ? 'on' : ''}">${label}</a>`;
   document.getElementById('top').innerHTML = `
-    <a class="logo" href="/" data-link aria-label="rocket.io home"><i><svg width="18" height="18" viewBox="0 0 32 32"><path d="M16 3c5 4 7 10 6 17l-4 4h-4l-4-4c-1-7 1-13 6-17z" fill="#140700"/><circle cx="16" cy="13" r="2.6" fill="#ff5a36"/></svg></i><span>rocket<b>.io</b></span></a>
+    <a class="logo" href="/" data-link aria-label="Home"><img src="/logo.jpg" alt="Logo" class="logo-img" /></a>
     <nav class="nav">${link('/?type=movie', 'Movies')}${link('/?type=event', 'Events')}${link('/?type=show', 'Shows')}${link('/dining', 'Dining', path === '/dining' || path.startsWith('/r/'))}${link('/bookings', 'My bookings', path === '/bookings')}</nav>`;
 }
 
